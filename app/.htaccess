@@ -1,0 +1,4 @@
+SetEnv TZ Asia/Singapore
+RewriteEngine on
+RewriteCond $1 !^(index.php)
+RewriteRule ^(.*)$ /codeigniter/index.php/$1 [L]

@@ -1,0 +1,324 @@
+<?php
+/**
+ * Project:    mmn.dev
+ * File:       application_lang.php
+ * Author:     Felipe Medeiros
+ * Createt at: 27/05/2016 - 09:25
+ */
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+$lang['application_module_home']			= 'Inicio';
+$lang['application_module_home_comunicado']	= 'Comunicado';
+$lang['application_module_coment']	= 'No momento não existe nenhum comunicado.';
+$lang['application_module_Investimento']	= 'Realizar Investimento';
+$lang['application_module_Faturas']	= 'Faturas';
+$lang['application_module_rede']	= 'Minha rede';
+$lang['application_module_indicados']	= 'Meus indicados';
+$lang['application_module_linear']	= 'Rede linear';
+$lang['application_module_binaria']	= 'Árvore Binária';
+$lang['application_module_financeiro']	= 'Financeiro';
+$lang['application_module_extrato']	= 'Extrato';
+$lang['application_module_saques']	= 'Saques';
+$lang['application_module_upgrade_plan']	= 'Mejorar plan';
+$lang['application_module_saldo']	= 'Transferir Saldo';
+$lang['application_module_pagar']	= 'Pagar Faturas';
+$lang['application_module_novidade']	= 'Novidade';
+$lang['application_module_audiobooks']	= 'E-books/Audiobooks';
+$lang['application_module_Estatisticas']	= 'Estatísticas';
+$lang['application_module_material']	= 'Material de apoio';
+$lang['application_module_faq']	= 'F.A.Q';
+$lang['application_module_realizar']	= 'Realizar Investimento';
+$lang['application_module_valor']	= 'Valor do investimento:';
+$lang['application_module_Regras']	= 'Regras para realizar seu investimento:';
+$lang['application_module_minimo']	= 'O valor mínimo de investimento é de';
+$lang['application_module_maximo']	= 'Não à um valor máximo para investir.';
+$lang['application_module_desconhecido']	= 'Erro desconhecido! Contate o administrador do sistema.';
+$lang['application_module_errorxd']	= 'error';
+$lang['application_module_loteria']	= 'Loteria';
+$lang['application_module_principal']	= 'Menu principal';
+$lang['application_module_Link']	= 'Link de indicação';
+$lang['application_module_Endereo']	= 'Endereço:';
+$lang['application_module_Conta']	= 'Conta bancária';
+$lang['application_module_bitcoin']	= 'Carteira bitcoin';
+$lang['application_module_senha']	= 'Alterar senha';
+$lang['application_module_Logout']	= 'Sair';
+$lang['application_module_Ateno']	= 'Atenção!';
+$lang['application_module_Publicado']	= 'Publicado em:';
+$lang['application_module_as']	= 'às';
+$lang['application_module_Baixa']	= 'Baixa';
+$lang['application_module_Media']	= 'Média';
+$lang['application_module_Alta']	= 'Alta';
+$lang['application_module_primary']	= 'primary';
+$lang['application_module_warning']	= 'warning';
+$lang['application_module_lendo']	= 'Continuar lendo';
+$lang['application_module_Prioridade']	= 'Prioridade:';
+
+$lang['application_module_Comunicado']	= 'Comunicado';
+$lang['application_module_SolicitarSaque']	= 'Solicitar Saque';
+$lang['application_module_disponvel']	= 'Saldo disponível';
+$lang['application_module_Saldoreservado']	= 'Saldo reservado';
+$lang['application_module_Meusindicados']	= 'Meus indicados';
+$lang['application_module_Ver']	= 'Ver indicados';
+$lang['application_module_Verrede']	= 'Ver rede';
+$lang['application_module_ultimosIndicados']	= 'Últimos Indicados';
+$lang['application_module_Datax']	= 'Data';
+$lang['application_module_Nome']	= 'Nome';
+$lang['application_module_Celular']	= 'Celular';
+$lang['application_module_ainda']	= 'Você ainda não indicou ninguém.';
+$lang['application_module_Investimentoxd']	= 'Investimento';
+$lang['application_module_ValorInvestido']	= 'Valor Investido';
+$lang['application_module_GanhoDiario']	= 'Ganho Diário';
+$lang['application_module_PagodeSeg']	= 'Pago de Seg à Sex.';
+$lang['application_module_Status']	= 'Status';
+$lang['application_module_Adquira']	= 'Adquira já!';
+$lang['application_module_LinkdeCadastro']	= 'Link de Cadastro';
+$lang['application_module_ultimosAlterar']	= 'Alterar';
+$lang['application_module_ultimosBinarior']	= 'Binário';
+$lang['application_module_Derramamento']	= 'Derramamento';
+$lang['application_module_Automatico']	= 'Automático';
+$lang['application_module_Esquerda']	= 'Esquerda';
+$lang['application_module_Direita']	= 'Direita';
+$lang['application_module_Salvar']	= 'Salvar';
+$lang['application_module_ultimosEsq']	= 'Esq';
+$lang['application_module_ultimosDir']	= 'Dir';
+$lang['application_module_ultimosporcentaje']	= '%';
+$lang['application_module_redes']	= 'Minha rede';
+$lang['application_module_balano']	= 'Ver balanço';
+$lang['application_module_PagoAtivo']	= 'Ativo';
+$lang['application_module_PagoInativo']	= 'Inativo';
+$lang['application_module_PlanAtivo']	= 'Plan Ativo';
+
+
+
+$lang['application_module_Categoria']	= 'Categoria:';
+$lang['application_module_Faturan']	= 'Fatura Nº:';
+$lang['application_module_Detalhes']	= 'Detalhes da Fatura';
+$lang['application_module_Adeso']	= 'Adesão';
+$lang['application_module_Upgrade']	= 'Upgrade';
+$lang['application_module_Renew']	= 'Renovar';
+$lang['application_module_Mensalidade']	= 'Mensalidade';
+$lang['application_module_Recarga']	= 'Recarga';
+$lang['application_module_Aberta']	= 'Aberta';
+$lang['application_module_Cancelada']	= 'Cancelada';
+$lang['application_module_Gerado']	= 'Gerado em:';
+$lang['application_module_Pago']	= 'Pago em:';
+$lang['application_module_Cliente']	= 'Cliente:';
+$lang['application_module_Bairro']	= 'Bairro/CEP:';
+$lang['application_module_Cidade']	= 'Cidade/UF:';
+$lang['application_module_Metodo']	= 'Metodo de pagamento:';
+$lang['application_module_Itens']	= 'Itens da Fatura';
+$lang['application_module_Itemsx']	= 'Item';
+$lang['application_module_Descrio']	= 'Descrição';
+$lang['application_module_Quantidade']	= 'Quantidade';
+$lang['application_module_unitario']	= 'Valor unitário';
+$lang['application_module_Sub']	= 'Sub Total';
+$lang['application_module_Total']	= 'Total';
+$lang['application_module_Nenhum']	= 'Nenhum item nesta fatura.';
+$lang['application_module_Descontos']	= 'Descontos';
+
+$lang['application_module_Pagamentosx']	= 'Pagamento';
+$lang['application_module_PBitcoins']	= 'Pagar com Bitcoins';
+$lang['application_module_PBoleto']	= 'Pagar com Boleto';
+$lang['application_module_PBCash']	= 'Pagar com BCash';
+$lang['application_module_PPaypal']	= 'Pagar com Paypal';
+$lang['application_module_PMisterMoney']	= 'Pagar com MisterMoney';
+$lang['application_module_PTransferencia']	= ' Pagar com Transferência';
+$lang['application_module_Anexar']	= 'Anexar Comprovante';
+$lang['application_module_temporeal']	= 'Clique para pagar e acompanhar a transação em tempo real.';
+$lang['application_module_Plimite']	= 'Tempo limite para pagamento: 15 minutos.';
+$lang['application_module_ativaox']	= 'A ativação é feita entre 15~30 minutos.';
+$lang['application_module_Vbitcoin']	= 'Valor em bitcoin:';
+$lang['application_module_VPedido']	= 'Valor do pedido:';
+$lang['application_module_Fechar']	= 'Fechar';
+$lang['application_module_PBoletox']	= 'Pagamento com Boleto';
+$lang['application_module_Bdes']	= 'Boleto desativado no sistema.';
+$lang['application_module_vdpedido']	= 'Valor do pedido:';
+$lang['application_module_BCash2']	= 'Pagamento com BCash';
+$lang['application_module_cliquepagar']	= 'Clique para pagar e após pagamento liberação em até 24hs.';
+$lang['application_module_PMister']	= 'Pagamento com Mister Money';
+$lang['application_module_Tanexe']	= 'Após a transferência anexe o comprovante para liberação.';
+$lang['application_module_PTransferncia']	= 'Pagamento com Transferência';
+$lang['application_module_FComprovantes']	= 'Comprovantes';
+$lang['application_module_temarquivos']	= 'Você já tem arquivos anexados.';
+$lang['application_module_nomarquivos']	= 'Você não anexou nenhum arquivo.';
+$lang['application_module_1mb']	= 'Máximo 1mb. Apenas JPG, PNG E GIF.';
+$lang['application_module_Arquivoxd']	= 'Arquivo';
+$lang['application_module_MinhasFaturas']	= 'Minhas Faturas';
+$lang['application_module_Criada']	= 'Criada';
+$lang['application_module_valorsolo']	= 'Valor';
+$lang['application_module_Accion']	= 'Ação';
+$lang['application_module_emaberto']	= 'Em aberto';
+$lang['application_module_canceled']	= 'canceled';
+$lang['application_module_Pagoxs']	= 'Pago';
+
+$lang['application_module_Email']	= 'E-mail';
+$lang['application_module_default']	= 'Default';
+$lang['application_module_successx']	= 'success';
+$lang['application_module_BLOQUEADO']	= 'BLOQUEADO';
+$lang['application_module_PENDENTE']	= 'PENDENTE';
+$lang['application_module_Redelinear']	= 'Rede linear';
+$lang['application_module_Nv']	= 'Nv.';
+$lang['application_module_rvore']	= 'Árvore binária';
+$lang['application_module_vazio']	= 'vazio';
+$lang['application_module_Saldonomes']	= 'Saldo no mês';
+$lang['application_module_Debitosnoms']	= 'Debitos no mês';
+$lang['application_module_Crditosnoms']	= 'Créditos no mês';
+$lang['application_module_Extratomensal']	= 'Extrato mensal';
+$lang['application_module_Janeiro']	= 'Janeiro';
+$lang['application_module_Fevereiro']	= 'Fevereiro';
+$lang['application_module_Maro']	= 'Março';
+$lang['application_module_Abril']	= 'Abril';
+$lang['application_module_Maio']	= 'Maio';
+$lang['application_module_Junho']	= 'Junho';
+$lang['application_module_Julho']	= 'Julho';
+$lang['application_module_Agosto']	= 'Agosto';
+$lang['application_module_Setembro']	= 'Setembro';
+$lang['application_module_Outubro']	= 'Outubro';
+$lang['application_module_Novembro']	= 'Novembro';
+$lang['application_module_Dezembro']	= 'Dezembro';
+$lang['application_module_Tipo']	= 'Tipo';
+$lang['application_module_Saldofinal']	= 'Saldo final';
+$lang['application_module_Solicites']	= 'Solicitações de Saque';
+$lang['application_module_UpgradePlan']	= 'Atualizar Plan';
+$lang['application_module_Solicisaque']	= 'Solicitar saque';
+$lang['application_module_Solicisaque_daily_bonus']	= 'Solicitar Retiro do bonus diario';
+$lang['application_module_Solicisaque_other_bonus']	= 'Solicitar Retiro do salário';
+$lang['application_module_DataPgto']	= 'Data Pgto';
+$lang['application_module_Forma']	= 'Forma';
+$lang['application_module_Carteira']	= 'Carteira';
+$lang['application_module_Aes']	= 'Ações';
+$lang['application_module_Banco']	= 'Banco';
+$lang['application_module_Career_plan']	= 'Plano de carreira';
+
+$lang['application_module_Ver']	= 'Ver';
+$lang['application_module_Solicitarsaque']	= 'Solicitar saque';
+$lang['application_module_recebimento']	= 'Forma de recebimento:';
+$lang['application_module_Preencha']	= 'Preencha corretamente seus dados bancários e seu endereço de carteira bitcoin.';
+$lang['application_module_cienteque']	= 'Ao solicitar saque, você está ciente que:';
+$lang['application_module_valord']	= 'O valor de saque minimo é de';
+$lang['application_module_nenhuma']	= 'Não será cobrada nenhuma taxa sobre esta solicitação.';
+$lang['application_module_taxad']	= 'Cobrado taxa de';
+$lang['application_module_pagamene']	= 'O pagamento é enviado em até <b>1</b> dia(s) úteis.';
+$lang['application_module_ValordoSaque']	= 'Valor do Saque';
+$lang['application_module_danger']	= 'danger';
+$lang['application_module_ultiInvestimentos']	= 'Últimos Investimentos'; 
+$lang['application_module_ultcadas']	= 'Últimos Cadastros';
+
+$lang['application_module_valord_daily_min']	= 'Saque de bönus de trabalho diário com valor mínimo de';
+$lang['application_module_valord_daily_days']	= 'Saque de bönus li todas quintas feiras valor mínimo de';
+$lang['application_module_valord_taxe_bitcoin']	= 'Taxas de saque em bitcoin 7% 48hs máximo';
+$lang['application_module_valord_taxe_local']	= 'Taxas de saque em moeda local 17% 120HS máximo';
+$lang['usd_currency'] = 'dólares';
+
+$lang['settings_link_title'] = 'Fique atento!';
+$lang['settings_link_subtitle'] = 'Após efetuar a alteração, você não será capaz de fazer uma nova troca para seu link de indicação.';
+$lang['settings_link_link_indicacao'] = 'Link de indicação:';
+$lang['settings_link_save_changes'] = 'Salvar alterações';
+$lang['settings_link_change_password'] = 'Nunca forneça sua senha a ninguem. Nós nunca solicitaremos sua senha!';
+
+$lang['settings_link_'] = '';
+
+$lang['settings_link_current_password'] = 'Senha atual:';
+$lang['settings_link_new_password'] = 'Nova senha:';
+$lang['settings_link_confirm_password'] = 'Confirmar nova senha:';
+
+
+
+$lang['application_module_Fiqueatento']			= 'Fique atento! Você receberá transações por essa informação. Certifique-se que a informação está correta!';
+$lang['application_module_temuma']			= 'Não tem uma carteira bitcoin? Crie uma já! É simples! ';
+$lang['application_module_Criesua']			= 'Crie sua carteira usando este ';
+$lang['application_module_suacarteira']			= 'Após criar sua carteira copie e cole no campo abaixo o endereço de sua carteira. Pronto, você já vai poder receber seus pagamentos! ;)';
+$lang['application_module_Carteirabitcoin']			= 'Carteira bitcoin';
+
+$lang['application_module_Reference']			= 'Indicação';
+$lang['application_module_Direct']			= 'Direta';
+$lang['application_module_Indirect']			= 'Indireta';
+$lang['application_module_Earnings']			= 'Ganhos';
+$lang['application_module_Daily']			= 'Diariamente';
+$lang['application_module_Residual']			= 'Residual';
+$lang['application_module_15days']			= '15 dias';
+$lang['application_module_Bonus']			= 'Bonus';
+$lang['application_module_Power']			= 'Power';
+$lang['application_module_Invested']			= 'Investido';
+$lang['application_module_capital']			= 'capital';
+$lang['application_module_Historical']			= 'Historico';
+$lang['application_module_Bonusbalance']			= 'Saldo de Bonus';
+$lang['application_module_LIbalance']			= 'Saldo LI';
+$lang['application_module_PageViews']			= 'Visualização da Pagina';
+$lang['application_module_SiteVisitors']			= 'Visitantes no Site';
+$lang['application_module_TotalClicks']			= 'Total Clicks';
+$lang['application_module_TotalReturns']			= 'Total Retornos';
+$lang['application_module_RealtimeVisitors']			= 'Visitantes Tempo Real';
+$lang['application_module_Visitorforlast24hours']			= 'Visitantes últimas 24 horas';
+$lang['application_module_Visitorslast30minutes']			= 'Visitantes últimos 30 minutos';
+
+
+
+
+$lang['application_module_tree']			= 'Rede';
+$lang['application_module_ewallet']			= 'Financeiro';
+$lang['application_module_reports']			= 'Relatórios';
+$lang['application_module_support']			= 'Suporte';
+$lang['application_module_setting']			= 'Configurações';
+$lang['application_module_Upgrade_pending']			= 'Você precisa pagar a atualização pendente..';
+$lang['application_module_click_here']			= '¡Clique Aquí!';
+
+
+// Auth Controller
+$lang['welcome'] = 'bem-vindo';
+
+$lang['auth_fill_all_fields'] = 'Preencha todos os campos!';
+$lang['auth_access_closed'] = 'Acesso temporariamente fechado!';
+$lang['auth_under_maintenance'] = 'Estamos em manutenção, volte mais tarde!';
+$lang['auth_invalid_fields_1'] = 'E-mail e / ou senha (s) inválidos!';
+$lang['auth_invalid_fields_2'] = 'E-mail e / ou senha (s) inválidos!';
+$lang['auth_account_locked'] = 'Esta conta está bloqueada!';
+
+$lang['auth_invalid_token'] = 'Token inválido';
+$lang['auth_invalid_token_message'] = 'O token inserido é inválido ou já expirou!';
+$lang['auth_new_password'] = 'Nova senha';
+$lang['auth_new_password_message'] = 'Uma senha temporária foi criada e enviada para o seu email!';
+$lang['auth_entrepreneur_not_located'] = 'Empreendedor não localizado!';
+$lang['auth_forgot_your_password'] = 'Esqueceu sua senha';
+$lang['auth_forgot_your_password_message'] = 'Para prosseguir com a recuperação da senha, siga as instruções enviadas para o seu email!';
+$lang['auth_oops_we_have_problems'] = 'Opa, estamos com problemas!';
+$lang['auth_invalid_link'] = 'O link que você tentou acessar é inválido!';
+$lang['auth_non_qualified_sponsor'] = 'Patrocinador não qualificado!';
+$lang['auth_new_registers_disabled'] = 'No momento não estamos aceitando novos registros!';
+$lang['auth_invalid_email'] = 'Digite um endereço de email válido!';
+$lang['auth_email_in_use'] = 'Este email já está em uso!';
+$lang['auth_username_in_use'] = 'Este nome de usuário (% s) já está em uso!';
+$lang['auth_username_not_number'] = 'Este nome de usuário (% s) não pode começar com o número!';
+$lang['auth_password_do_not_match'] = 'Senhas não coincidem!';
+$lang['auth_min_password_required'] = 'A senha deve ter pelo menos 6 caracteres!';
+$lang['auth_congrats_registered'] = 'Parabéns, agora você é um associado.!';
+$lang['auth_we_had_problems_register'] = 'Tivemos alguns problemas no registro. Tente depois!';
+
+// Controlador Ewallet
+$lang['ewallet_requests_withdrawal'] = 'Pedidos de retirada';
+$lang['ewallet_withdrawal_email_verification_title'] = 'Código de verificação para retirada';
+$lang['ewallet_withdrawal_email_verification_hello'] = 'Olá';
+$lang['ewallet_withdrawal_email_verification_your_code'] = 'Seu código é';
+$lang['ewallet_withdrawal_email_verification_regards'] = 'Atenciosamente';
+
+$lang['request_created'] = '¡Pedido criado!';
+$lang['request_select_other_award'] = '¡Por favor, selecione outro prêmio!';
+$lang['request_need_more_points'] = '¡Você precisa de mais pontos para reivindicar isso!';
+$lang['ewallet_invoice_paid_success'] = 'Fatura paga com sucesso';
+
+$lang['ewallet_payout_closed'] = 'O pagamento das faturas está temporariamente desativado!';
+$lang['ewallet_payout_num_required'] = 'Digite o número da fatura!';
+$lang['ewallet_payout_reference_required'] = 'Digite a referência!';
+$lang['ewallet_payout_insufficient_funds'] = 'Você não possui saldo suficiente!';
+$lang['ewallet_payout_not_exists'] = 'Fatura não existe!';
+$lang['ewallet_payout_bad_password'] = 'Senha incorreta!';
+$lang['ewallet_payout_funds_not_match'] = 'O valor não é o mesmo que a fatura!';
+$lang['ewallet_payout_not_open'] = 'A fatura não está aberta!';
+$lang['ewallet_transfer_balance'] = 'Transferir saldo';
+
+$lang['application_module_edit_profile'] = 'Editar perfil';
+$lang['application_module_view_contract'] = 'Ver contrato';
+$lang['email_new_pw_title'] = 'Nova senha';
+$lang['email_your_new_password'] = 'Sua nova senha é';
+$lang['email_click_generate_new_password'] = 'Por favor, clique no link abaixo para gerar sua nova senha.';
+$lang['regards'] = 'Atenciosamente';

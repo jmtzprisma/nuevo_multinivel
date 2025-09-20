@@ -1,0 +1,10 @@
+app:
+  build: .
+  container_name: multinivel
+  ports:
+    - "8003:80"   # expone el puerto 80 del contenedor en el 8080 del host
+  volumes:
+    - ./:/var/www/html:Z  # tu código PHP en ./src se monta dentro del contenedor
+    #- ./nginx.conf:/etc/nginx/nginx.conf:ro
+    #- ./php-fpm.conf:/etc/php/php-fpm.conf:ro
+  #restart: unless-stopped

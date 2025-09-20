@@ -1,0 +1,497 @@
+<?php 
+$act_uri = $this->uri->segment(2, 0);
+$lastsec = $this->uri->total_segments();
+$act_uri_submenu = $this->uri->segment($lastsec);
+$act_uri_submenu = $this->uri->segment(3, 0);
+if (!$act_uri)  $act_uri = 'home';
+while (is_numeric($act_uri_submenu)):
+--$lastsec; 
+$act_uri_submenu = $this->uri->segment($lastsec);
+endwhile;
+
+$last_activity = User::find_by_id($this->user->id);
+$last_activity->last_activity = date("Y-m-d H:i:s");
+$last_activity->save();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="icon" type="image/png" href="<?=base_url('favicon.png');?>" />
+        <title>BackOffice | <?=$this->settings->company_name;?></title>
+
+
+<link href="<?=base_url('assets/vendors/bower_components/select2/dist/css/select2.min.css');?>" rel="stylesheet" type="text/css" />
+<link href="<?=base_url('assets/vendors/bower_components/material-design-iconic-font/dist/css/material-design-iconic-font.min.css');?>" rel="stylesheet" type="text/css" />
+<link href="<?=base_url('assets/vendors/bower_components/animate.css/animate.min.css');?>" rel="stylesheet" type="text/css" />
+<link href="<?=base_url('assets/vendors/bower_components/jquery.scrollbar/jquery.scrollbar.css');?>" rel="stylesheet" type="text/css" />
+<link href="<?=base_url('assets/vendors/bower_components/fullcalendar/dist/fullcalendar.min.css');?>" rel="stylesheet" type="text/css" />
+<link href="<?=base_url('assets/css2/binario.css');?>" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css" rel="stylesheet" type="text/css" />
+
+
+        <!-- App styles -->
+        <link rel="stylesheet" href="<?=base_url('assets/css/app.min.css')?>" rel="stylesheet" type="text/css" />
+    </head>
+
+    <body data-sa-theme="1">
+        <main class="main">
+            <div class="page-loader">
+                <div class="page-loader__spinner">
+                    <svg viewBox="25 25 50 50">
+                        <circle cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" />
+                    </svg>
+                </div>
+            </div>
+
+            <header class="header">
+                <div class="navigation-trigger hidden-xl-up" data-sa-action="aside-open" data-sa-target=".sidebar">
+                    <i class="zmdi zmdi-menu"></i>
+                </div>
+
+                <div class="logo hidden-sm-down">
+                    <h1><a href=""> <img src="<?=base_url('assets/demo/img/logooficial.png');?>" alt=""></a></h1>
+                </div>
+
+                <ul class="top-nav">
+                    <li class="hidden-xl-up"><a href="#" data-sa-action="search-open"><i class="zmdi zmdi-search"></i></a></li>
+                
+
+                <li class="">
+                       
+
+    <select class="select2" data-minimum-results-for-search="Infinity" onchange="javascript:window.location.href='<?php echo base_url(); ?>LanguageSwitcher/switchLang/'+this.value;">
+    <option value="en" <?php if($this->session->userdata('site_lang') == 'en') echo 'selected="selected"'; ?>>English</option>
+    <option value="es" <?php if($this->session->userdata('site_lang') == 'es') echo 'selected="selected"'; ?>>Spanish</option>
+    <option value="br" <?php if($this->session->userdata('site_lang') == 'br') echo 'selected="selected"'; ?>>Portugues</option>   
+</select>
+                    </li>
+                    <li class="dropdown hidden-xs-down">
+                        <a href="#" data-toggle="dropdown"><i class="zmdi zmdi-more-vert"></i></a>
+
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <div class="dropdown-item theme-switch">
+                                Theme Switch
+
+                                <div class="btn-group btn-group--colors mt-2 d-block" data-toggle="buttons">
+                                    <label class="btn active border-0" style="background-color: #772036"><input type="radio" value="1" autocomplete="off" checked></label>
+                                    <label class="btn border-0" style="background-color: #273C5B"><input type="radio" value="2" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #174042"><input type="radio" value="3" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #383844"><input type="radio" value="4" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #49423F"><input type="radio" value="5" autocomplete="off"></label>
+
+                                    <br>
+
+                                    <label class="btn border-0" style="background-color: #5e3d22"><input type="radio" value="6" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #234d6d"><input type="radio" value="7" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #3b5e5e"><input type="radio" value="8" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #0a4c3e"><input type="radio" value="9" autocomplete="off"></label>
+                                    <label class="btn border-0" style="background-color: #7b3d54"><input type="radio" value="10" autocomplete="off"></label>
+                                </div>
+                            </div>
+                            <a href="#" class="dropdown-item" data-sa-action="fullscreen">Fullscreen</a>
+                            <a href="#" class="dropdown-item">Clear Local Storage</a>
+                        </div>
+                    </li>
+                </ul>
+                  <div class="clock">
+                    <div class="time">
+                        <span class="hours"></span>
+                        <span class="min"></span>
+                        <span class="sec"></span>
+                    </div>
+                </div>
+
+               
+
+
+            </header>
+
+            <aside class="sidebar">
+                <div class="scrollbar-inner">
+ <div class="user">
+                        <div class="user__info" data-toggle="dropdown">
+                           
+                                <div class="user__name"><i class="zmdi zmdi-settings zmdi-hc-3x"></i>&nbsp;&nbsp;&nbsp;<?=(strtoupper($this->user->firstname) . ' ' . strtoupper($this->user->lastname));?> </div>
+
+                               
+                            
+                        </div>
+
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="<?=site_url('backoffice/settings/profile');?>"><?=$this->lang->line('application_module_principal');?></a>
+                            <a class="dropdown-item" href="<?=site_url('backoffice/settings/link');?>"><?=$this->lang->line('application_module_Link');?></a>
+                              <a class="dropdown-item" href="<?=site_url('backoffice/settings/bitcoin');?>"><?=$this->lang->line('application_module_bitcoin');?></a>
+                            <a class="dropdown-item" href="<?=site_url('backoffice/settings/password');?>"><?=$this->lang->line('application_module_senha');?></a>
+                              <a class="dropdown-item" href="<?=site_url('backoffice/auth/logout');?>"><?=$this->lang->line('application_module_Logout');?></a>
+                        </div>
+                    </div>
+                    
+
+                    <ul class="navigation">
+                     <li class="<?php if ($act_uri == 'home'){ echo 'navigation__active';}else{echo '@@indexactive';} ?>">
+                            <a href="<?=site_url('backoffice/home');?>"><i class="zmdi zmdi-home"></i> <?=$this->lang->line('application_module_home');?></a>
+                        </li>
+                        <?php if($this->user->status == 'active') { ?>
+                        <li class="<?php if ($act_uri == 'announcements'){ echo 'navigation__active';}else{echo '@@typeactive';} ?>">
+                            <a href="<?=site_url('backoffice/announcements');?>"><i class="zmdi zmdi-comment-text"></i> <?=$this->lang->line('application_module_home_comunicado');?></a></li>
+
+                        <?php } ?>
+                        <?php if($this->user->status == 'active') { ?>
+                       
+                        <?php } ?>
+                      <li class="<?php if ($act_uri == 'invoices'){ echo 'navigation__active';}else{echo '@@typeactive';} ?>">
+                            <a href="<?=site_url('backoffice/invoices');?>"><i class="zmdi zmdi-receipt"></i> <?=$this->lang->line('application_module_Faturas');?></a></li>
+                            <?php if($this->user->status == 'active') { ?>
+                       <li class="<?php if ($act_uri_submenu == 'my_indicated' or $act_uri_submenu == 'linear' or $act_uri_submenu == 'binary'){ echo 'navigation__sub navigation__sub--active navigation__sub--toggled';}else{echo 'navigation__sub @@tableactive';} ?>">
+                            <a href="#"><i class="zmdi zmdi-group-work"></i> <?=$this->lang->line('application_module_rede');?></a>
+                              <ul>
+                                <li class="
+                                    <?php 
+                                        if ($act_uri_submenu == 'my_indicated')
+                                        { 
+                                            echo 'navigation__active';
+                                        }else{
+                                            echo '@@normaltableactive';
+                                        }
+                                    ?>">
+                                    <a href="<?=site_url('backoffice/tree/my_indicated');?>">
+                                        <?=$this->lang->line('application_module_indicados')?>
+                                    </a>
+                                </li>
+                                <li class="<?php 
+                                if ($act_uri_submenu == 'linear')
+                                { 
+                                    echo 'navigation__active';
+                                }else{
+                                    echo '@@normaltableactive';
+                                }
+
+
+                                ?>">
+                                    <a href="<?=site_url('backoffice/tree/linear');?>">
+                                    <?=$this->lang->line('application_module_linear');?>
+                                </a>
+                            </li>
+                                <li class="<?php 
+                                if ($act_uri_submenu == 'binary')
+                                { 
+                                    echo 'navigation__active';
+                                }else{
+                                    echo '@@normaltableactive';
+                                }?>">
+                                    <a href="<?=site_url('backoffice/tree/binary');?>">
+                                    <?=$this->lang->line('application_module_binaria');?>
+                                </a>
+                            </li>
+
+                            </ul>
+                            
+
+                        </li>
+                        <?php } ?>
+                        <?php if($this->user->status == 'active') { ?>
+                          <li class="<?php if ($act_uri_submenu == 'payout' or $act_uri_submenu == 'withdrawal' or $act_uri_submenu == 'extract' or $act_uri_submenu == 'transfer'){ echo 'navigation__sub navigation__sub--active navigation__sub--toggled';}else{echo 'navigation__sub @@tableactive';} ?>">
+                            <a href="#"><i class="zmdi zmdi-trending-up"></i> <?=$this->lang->line('application_module_financeiro');?></a>
+                              <ul>
+                                <li class="
+                                    <?php 
+                                        if ($act_uri_submenu == 'extract')
+                                        { 
+                                            echo 'navigation__active';
+                                        }else{
+                                            echo '@@normaltableactive';
+                                        }
+                                    ?>">
+                                    <a href="<?=site_url('backoffice/ewallet/extract');?>">
+                                        <?=$this->lang->line('application_module_extrato')?>
+                                    </a>
+                                </li>
+                                <li class="<?php 
+                                if ($act_uri_submenu == 'withdrawal')
+                                { 
+                                    echo 'navigation__active';
+                                }else{
+                                    echo '@@normaltableactive';
+                                }
+                                ?>">
+                                    <a href="<?=site_url('backoffice/ewallet/withdrawal');?>">
+                                    <?=$this->lang->line('application_module_saques');?>
+                                </a>
+                            </li>
+                         
+                            </ul>
+                        </li>
+                        <?php } ?>
+                        <?php if($this->user->status == 'active') { ?>
+                        <li class="<?php if ($act_uri == 'school'){ echo 'navigation__active';}else{echo '@@typeactive';} ?>">
+                            <a href="<?=site_url('backoffice/school');?>"><i class="zmdi zmdi-receipt"></i> <?=$this->lang->line('application_module_audiobooks');?></a>
+                        </li>
+                        <?php } ?>
+                        <li class="<?php if ($act_uri == 'statistics'){ echo 'navigation__active';}else{echo '@@typeactive';} ?>">
+                            <a href="<?=site_url('backoffice/statistics');?>"><i class="zmdi zmdi-receipt"></i> <?=$this->lang->line('application_module_Estatisticas');?></a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="content">
+                <header class="content__title">
+                    
+                    <h1><?=
+                        $module_name.' - '.$page_name;?>
+                     </h1>
+                    
+                    <?php if ($header_button != FALSE): ?><div class="heading-elements">
+
+</div><?php endif; ?><small>
+The investment packages will be released on May 31, 2019.
+</small>
+
+
+                </header>
+
+                    <?=$yield;?>
+
+<div class="modal fade" id="modal-default" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title pull-left"><?=$this->lang->line('application_module_realizar');?></h5>
+            </div>
+            <div class="modal-body">
+               <form id="f-eWallet-investment" action="<?=site_url('backoffice/recharge');?>" onsubmit="return false;" method="post">
+					<div class="modal-body">
+						<div class="form-group">
+							<label for="value"><?=$this->lang->line('application_module_valor');?></label>
+							<input type="text" name="value" id="value" class="form-control money-mask" placeholder="<?php echo display_money(mt_rand(100,1000)); ?>" required />
+						</div>
+						<div class="form-group">
+							<p><?=$this->lang->line('application_module_Regras');?></p>
+							<ul class="clist clist-angle">
+								<li><?=$this->lang->line('application_module_minimo');?> 
+									<b><?=display_money($this->settings->min_recharge)?></b>.
+								</li>
+								<li>
+									<?=$this->lang->line('application_module_maximo');?>
+								</li>
+							</ul>
+						</div>
+					</div>
+							
+					<div class="modal-footer">
+	                    <input type="submit" class="btn btn-success" value="Investir" />
+	                    <button type="button" class="btn btn-link" data-dismiss="modal">Close</button>
+	                </div>
+				</form>
+            </div>                               
+        </div>
+    </div>
+</div>
+
+
+                <footer class="footer hidden-xs-down">
+                    <p>© TOE Investiment. All rights reserved.</p>
+                </footer>
+            </section>
+        </main>
+
+        <!-- Older IE warning message -->
+            <!--[if IE]>
+                <div class="ie-warning">
+                    <h1>Warning!!</h1>
+                    <p>You are using an outdated version of Internet Explorer, please upgrade to any of the following web browsers to access this website.</p>
+
+                    <div class="ie-warning__downloads">
+                        <a href="http://www.google.com/chrome">
+                            <img src="img/browsers/chrome.png" alt="">
+                        </a>
+
+                        <a href="https://www.mozilla.org/en-US/firefox/new">
+                            <img src="img/browsers/firefox.png" alt="">
+                        </a>
+
+                        <a href="http://www.opera.com">
+                            <img src="img/browsers/opera.png" alt="">
+                        </a>
+
+                        <a href="https://support.apple.com/downloads/safari">
+                            <img src="img/browsers/safari.png" alt="">
+                        </a>
+
+                        <a href="https://www.microsoft.com/en-us/windows/microsoft-edge">
+                            <img src="img/browsers/edge.png" alt="">
+                        </a>
+
+                        <a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">
+                            <img src="img/browsers/ie.png" alt="">
+                        </a>
+                    </div>
+                    <p>Sorry for the inconvenience!</p>
+                </div>
+            <![endif]-->
+
+        <!-- Javascript -->
+        <!-- Vendors -->
+
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/jquery/dist/jquery.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/popper.js/dist/umd/popper.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/bootstrap/dist/js/bootstrap.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/jquery.scrollbar/jquery.scrollbar.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/jquery-scrollLock/jquery-scrollLock.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/salvattore/dist/salvattore.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/flot/jquery.flot.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/flot/jquery.flot.resize.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/flot.curvedlines/curvedLines.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/jqvmap/dist/jquery.vmap.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/jqvmap/dist/maps/jquery.vmap.world.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/jquery.easy-pie-chart/dist/jquery.easypiechart.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/peity/jquery.peity.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/moment/min/moment.min.js');?>"></script>
+<script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/fullcalendar/dist/fullcalendar.min.js');?>"></script>
+
+
+        <script type="text/javascript" src="<?=base_url('assets/demo/js/flot-charts/curved-line.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/demo/js/flot-charts/line.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/demo/js/flot-charts/dynamic.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/demo/js/flot-charts/chart-tooltips.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/demo/js/other-charts.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/demo/js/jqvmap.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/app.min.js');?>"></script>
+         <script type="text/javascript" src="<?=base_url('assets/vendors/bower_components/select2/dist/js/select2.full.min.js');?>"></script>
+        <!-- Charts and maps-->
+
+
+        <script src="<?=base_url('assets/vendors/bower_components/datatables.net/js/jquery.dataTables.min.js');?>"></script>
+        <script src="<?=base_url('assets/vendors/bower_components/datatables.net-buttons/js/dataTables.buttons.min.js');?>"></script>
+        <script src="<?=base_url('assets/vendors/bower_components/datatables.net-buttons/js/buttons.print.min.js');?>"></script>
+        <script src="<?=base_url('assets/vendors/bower_components/jszip/dist/jszip.min.js');?>"></script>
+        <script src="<?=base_url('assets/vendors/bower_components/datatables.net-buttons/js/buttons.html5.min.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/jquery.counterup.min.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/waypoints.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/e-wallet.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/plugins/priceformat/jquery.price_format.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/plugins/meiomask/jquery.meio.mask.min.js');?>"></script>
+        <script type="text/javascript" src="<?=base_url('assets/js/plugins/notifications/toastr.js');?>"></script>
+
+        
+<script type="text/javascript">
+window.block_form   = function (form, status) {
+if (status)
+$('input, textarea, button', form).attr('disabled', true);
+else
+$('input, textarea, button', form).removeAttr('disabled');
+};
+
+$.extend($.fn.dataTable.defaults, {
+autoWidth: false,
+dom: '<"datatable-header"fl><"datatable-scroll"tr><"datatable-footer"ip>',
+info: false,
+iDisplayLength: 10,
+bLengthChange: false,
+language: {
+sEmptyTable: "Nenhum registro encontrado",
+sInfo: "Exibindo _START_ até _END_ de _TOTAL_ registros",
+sInfoEmpty: "Exibindo 0 até 0 de 0 registros",
+sInfoFiltered: "(Filtrados de _MAX_ registros)",
+sInfoPostFix: "",
+sInfoThousands: ".",
+sLengthMenu: "_MENU_",
+sLoadingRecords: "Carregando...",
+sProcessing: '<i class="fa fa-spinner fa-pulse fa-4x fa-fw"></i>',
+sZeroRecords: "Nenhum registro encontrado",
+sSearch: "",
+oPaginate: {
+sNext: '<i class=" icon-arrow-right15"></i>',
+sPrevious: '<i class=" icon-arrow-left15"></i>',
+sFirst: "Primeiro",
+sLast: "Último"
+},
+oAria: {
+sSortAscending: ": Ordenar colunas de forma ascendente",
+sSortDescending: ": Ordenar colunas de forma descendente"
+}
+}
+});
+$.extend($.fn.dataTable.ext.classes, {
+sFilterInput:   "form-control",
+sLengthSelect:  "form-control"
+});
+$(document).ready(function() {
+$('.counter').counterUp({
+delay: 100,
+time: 1200
+});
+
+$('.date-mask').setMask('99/99/9999');
+$('.cpf-mask').setMask('999.999.999-99');
+$('.cep-mask').setMask('99999-999');
+$('.phone-mask').setMask('(99) 9999-9999');
+$('.mobilephone-mask').setMask('(99) 99999-9999');
+
+$('.money-mask').priceFormat({
+prefix: '',
+<?php
+switch ($this->settings->money_format)
+{
+case 1:
+?>
+centsSeparator: '.',
+thousandsSeparator: ','
+<?php
+break;
+case 2:
+?>
+centsSeparator: '.',
+thousandsSeparator: ','
+<?php
+break;
+case 3:        
+?>
+centsSeparator: '.',
+thousandsSeparator: ''
+<?php
+break;
+case 4:
+?>
+centsSeparator: ',',
+thousandsSeparator: ''
+<?php
+break;
+default:
+?>
+centsSeparator: '.',
+thousandsSeparator: ','
+<?php
+break;
+}
+?>
+});
+
+<?php
+$message = $message ? $message : $this->session->flashdata('message');
+if ($message):
+$title  = $message['title'] ? $message['title'] : FALSE;
+$text   = $message['text']  ? $message['text']  : "<?=$this->lang->line('application_module_desconhecido');?>";
+$type   = $message['type']  ? $message['type']  : "<?=$this->lang->line('application_module_errorxd');?>";
+echo 'toastr["'.$type.'"]("'.$text.'", '.(!$title ? 'false' : '"'.$title.'"').')';
+endif;
+?>
+});
+
+/*
+var angle = 0;
+setInterval(function(){
+angle+=3;
+$("#my_avatar2").rotate(angle);
+},50);
+*/
+</script>
+
+        <!-- App functions and actions -->
+    </body>
+
+<!--Designed By ALpha-->
+</html>

@@ -1,0 +1,24 @@
+https://99f5-190-237-21-229.ngrok.io/
+Accept: application/json
+
+###
+
+POST https://99f5-190-237-21-229.ngrok.io/webhook/block_io/
+Content-Type: application/json
+
+{
+  "notification_id": "41c76518011b557e2e3d096c",
+  "delivery_attempt": 1,
+  "type": "address",
+  "data": {
+    "network": "BTCTEST",
+    "address": "tb1qqmjq33kem5eg2qpu9lk6zvf2sjpwsdc2840xn6hg4zhlfgr8w6dq5p8t2e",
+    "balance_change": "0.00076000",
+    "amount_sent": "0.00000000",
+    "amount_received": "0.00076000",
+    "txid": "4df03e4a2fbc3404bcf284024aa8be240eb1580524077eba3dd0b0c8a7d1f744",
+    "confirmations": 3,
+    "is_green": false
+  },
+  "created_at": 1641434522
+}
